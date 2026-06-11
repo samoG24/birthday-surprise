@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Countdown ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+    padding:20px;
+}
+
+.container{
+    text-align:center;
+    color:white;
+    z-index:10;
+    max-width:900px;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.subtitle{
+    font-size:1.2rem;
+    margin-bottom:40px;
+}
+
+.countdown{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:140px;
+    height:140px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 8px 32px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.number{
+    font-size:3rem;
+    font-weight:bold;
+}
+
+.label{
+    font-size:1rem;
+    margin-top:5px;
+}
+
+.message{
+    margin-top:40px;
+    font-size:1.3rem;
+    font-style:italic;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    animation:float 8s linear infinite;
+    opacity:0.5;
+    pointer-events:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+
+.gift-btn{
+    margin-top:30px;
+    padding:15px 35px;
+    font-size:1.2rem;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.gift-btn:hover{
+    transform:scale(1.05);
+}
+
+.gift-content{
+    display:none;
+    margin-top:30px;
+    padding:25px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+}
+
+.gift-content h2{
+    margin-bottom:15px;
+}
+
+.gift-content p{
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+.photo{
+    width:300px;
+    max-width:90%;
+    margin-top:20px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+@media(max-width:768px){
+    h1{
+        font-size:2rem;
+    }
+
+    .card{
+        width:120px;
+        height:120px;
+    }
+
+    .number{
+        font-size:2rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🎂 Birthday Countdown 🎂</h1>
+
+    <p class="subtitle">
+        Until Your Special Day ❤️
+    </p>
+
+    <div class="countdown">
+
+        <div class="card">
+            <div class="number" id="days">0</div>
+            <div class="label">Days</div>
+        </div>
+
+        <div class="card">
+            <div class="number" id="hours">0</div>
+            <div class="label">Hours</div>
+        </div>
+
+        <div class="card">
+            <div class="number" id="minutes">0</div>
+            <div class="label">Minutes</div>
+        </div>
+
+        <div class="card">
+            <div class="number" id="seconds">0</div>
+            <div class="label">Seconds</div>
+        </div>
+
+    </div>
+
+    <div class="message">
+        ❤️ Every second brings us closer to celebrating you ❤️
+    </div>
+
+</div>
+
+<script>
+
+// HER BIRTHDAY
+const birthdayMonth = 6; // June
+const birthdayDay = 12;  // 12
+
+function updateCountdown() {
+
+    const now = new Date();
+
+    let birthday = new Date(
+        now.getFullYear(),
+        birthdayMonth - 1,
+        birthdayDay,
+        0, 0, 0
+    );
+
+    // If birthday already passed this year,
+    // count down to next year's birthday
+    if (now > birthday) {
+        birthday.setFullYear(now.getFullYear() + 1);
+    }
+
+    const diff = birthday - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+
+    // Countdown finished
+    if (diff <= 0) {
+        clearInterval(timer);
+
+        // Open birthday page automatically
+        window.location.href = "birthday.html";
+    }
+}
+
+// Start timer
+updateCountdown();
+const timer = setInterval(updateCountdown, 1000);
+
+
+// Floating Hearts Animation
+for (let i = 0; i < 30; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.innerHTML = "❤️";
+    heart.classList.add("heart");
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    heart.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>

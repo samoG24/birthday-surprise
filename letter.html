@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Letter To You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    padding:50px 20px;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    background:linear-gradient(
+        -45deg,
+        #ff9a9e,
+        #fad0c4,
+        #ffd1dc,
+        #ffe4ec
+    );
+
+    background-size:400% 400%;
+    animation:gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+.letter{
+
+    width:100%;
+    max-width:900px;
+
+    background:rgba(255,255,255,0.95);
+
+    backdrop-filter:blur(10px);
+
+    padding:60px;
+
+    border-radius:30px;
+
+    border:2px solid rgba(255,255,255,0.4);
+
+    box-shadow:
+    0 15px 50px rgba(0,0,0,0.15);
+
+    position:relative;
+    z-index:10;
+
+    margin-bottom:50px;
+
+    animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+
+    text-align:center;
+
+    color:#ff4d6d;
+
+    font-family:'Great Vibes', cursive;
+
+    font-size:5rem;
+
+    margin-bottom:40px;
+
+    font-weight:normal;
+}
+
+p{
+
+    font-family:'Cormorant Garamond', serif;
+
+    font-size:28px;
+
+    line-height:2;
+
+    color:#444;
+
+    margin-bottom:20px;
+}
+
+.signature{
+
+    margin-top:50px;
+
+    text-align:right;
+
+    color:#ff4d6d;
+
+    font-size:42px;
+
+    font-family:'Great Vibes', cursive;
+}
+
+.scroll-hint{
+
+    text-align:center;
+
+    color:#ff4d6d;
+
+    margin-bottom:30px;
+
+    font-size:18px;
+
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(8px);
+    }
+}
+
+.heart{
+
+    position:fixed;
+
+    color:white;
+
+    opacity:.7;
+
+    pointer-events:none;
+
+    animation:float 10s linear infinite;
+
+    z-index:1;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-150px);
+        opacity:0;
+    }
+}
+
+@media(max-width:768px){
+
+    .letter{
+        padding:35px;
+    }
+
+    h1{
+        font-size:3.2rem;
+    }
+
+    p{
+        font-size:21px;
+    }
+
+    .signature{
+        font-size:32px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="letter">
+
+<h1>💌 My Letter To You ❤️</h1>
+
+<div class="scroll-hint">
+⬇ Scroll to continue reading ⬇
+</div>
+
+<p>
+Happy Birthday, My Love ❤️
+</p>
+
+<p>
+Today is your special day, and I wanted to give you something more meaningful than a simple gift.
+</p>
+
+<p>
+Every smile of yours brightens my day. Every laugh of yours becomes my favorite sound. Every moment spent with you becomes a memory that I cherish forever.
+</p>
+
+<p>
+Thank you for being my comfort during difficult times, my happiness during good times, and my favorite person every single day.
+</p>
+
+<p>
+You have brought so much warmth, kindness, love, and joy into my life. Sometimes I wonder how I got so lucky to have someone as amazing as you.
+</p>
+<p>
+we both know this LDR sucks but baby i try my best to overcoem the scenrio and you are my the real motivation for everything.
+</p>
+<p>
+not to motivate but also actively be the parts in this beutiful path of us where we consistently making it adorable some time the path is the lit ups and down but in evry ups and down i always found you .
+</p>
+<p>
+i promise in this bithday i always make you smile and happy and also make our furture bright and adorable 
+</p>
+<p>
+I hope this birthday becomes one of your happiest memories and reminds you how loved and appreciated you are.
+</p>
+
+<div class="signature">
+With Love ❤️<br>
+Sameer
+</div>
+
+</div>
+
+<script>
+
+for(let i=0;i<60;i++){
+
+    const heart=document.createElement("div");
+
+    heart.innerHTML="❤️";
+
+    heart.classList.add("heart");
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=
+    (Math.random()*20+15)+"px";
+
+    heart.style.animationDuration=
+    (Math.random()*8+6)+"s";
+
+    heart.style.animationDelay=
+    Math.random()*6+"s";
+
+    document.body.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
